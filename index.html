@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помічник Оператора | Кредитний ліміт</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans p-6">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+        <div class="bg-blue-600 p-4 text-white">
+            <h1 class="text-2xl font-bold">🛡 Помічник: Робота з військовослужбовцями</h1>
+            <p class="text-sm opacity-80">Заява на зупинення нарахування відсотків та штрафів</p>
+        </div>
+
+        <div class="p-6">
+            <!-- Головне меню -->
+            <div id="step-main">
+                <h2 class="text-xl font-semibold mb-4">Оберіть сценарій звернення:</h2>
+                <div class="grid gap-4">
+                    <button onclick="showStep('step-military')" class="text-left p-4 border rounded-lg hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 transition">
+                        <span class="text-lg font-medium">🧑‍🦆 Клієнт повідомляє, що захищає країну</span>
+                        <p class="text-sm text-gray-500 mt-1">Зупинка нарахування відсотків за користування кредитними коштами</p>
+                    </button>
+                    <button onclick="showStep('step-third-party')" class="text-left p-4 border rounded-lg hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 transition">
+                        <span class="text-lg font-medium">👥 Звернення від 3-ї особи</span>
+                        <p class="text-sm text-gray-500 mt-1">Клієнт зник безвісти або потрапив у полон</p>
+                    </button>
+                    <button onclick="showStep('step-law')" class="text-left p-4 border rounded-lg hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 transition">
+                        <span class="text-lg font-medium">⚖️ Захищена категорія (Закон № 2459-IX)</span>
+                        <p class="text-sm text-gray-500 mt-1">Припинення роботи на стягнення/інформування</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сценарій 1: Військовослужбовець -->
+            <div id="step-military" class="hidden">
+                <button onclick="showStep('step-main')" class="text-blue-500 text-sm font-semibold mb-4 flex items-center">
+                    ← Повернутися на головну
+                </button>
+                <h2 class="text-xl font-semibold mb-4 text-blue-700">🧑‍🦆 Клієнт - військовослужбовець</h2>
+                
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-4">
+                    <h3 class="font-bold text-green-800">Що відбувається з кредитом:</h3>
+                    <ul class="list-disc ml-5 mt-2 text-green-700 text-sm">
+                        <li>Зупиняється нарахування відсотків за користування кредитними коштами.</li>
+                        <li>НЕ нараховуються подвійні відсотки у разі прострочення та штрафи з моменту початку служби.</li>
+                    </ul>
+                </div>
+
+                <h3 class="font-semibold mb-2">Дії оператора:</h3>
+                <ol class="list-decimal ml-5 space-y-2 text-sm">
+                    <li>Попросіть клієнта надати підтверджуючі документи (статус військового).</li>
+                    <li>Перевірте дату початку служби (відсотки будуть перераховані з першого дня).</li>
+                    <li>Створіть заявку в системі для встановлення статусу "Військового".</li>
+                </ol>
+            </div>
+
+            <!-- Сценарій 2: Третя особа -->
+            <div id="step-third-party" class="hidden">
+                <button onclick="showStep('step-main')" class="text-blue-500 text-sm font-semibold mb-4 flex items-center">
+                    ← Повернутися на головну
+                </button>
+                <h2 class="text-xl font-semibold mb-4 text-blue-700">👥 Звернення від 3-ї особи</h2>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-4">
+                    <p class="text-sm text-yellow-800"><strong>Виключення:</strong> Приймаємо звернення, якщо клієнт зник безвісти або потрапив у полон.</p>
+                </div>
+
+                <h3 class="font-semibold mb-2">Що необхідно запитати:</h3>
+                <ol class="list-decimal ml-5 space-y-2 text-sm">
+                    <li>Документ, що підтверджує наявність статусу військового.</li>
+                    <li>Документ, що підтверджує дату зникнення / взяття у полон.</li>
+                </ol>
+            </div>
+
+            <!-- Сценарій 3: Закон 2459-IX -->
+            <div id="step-law" class="hidden">
+                <button onclick="showStep('step-main')" class="text-blue-500 text-sm font-semibold mb-4 flex items-center">
+                    ← Повернутися на головну
+                </button>
+                <h2 class="text-xl font-semibold mb-4 text-blue-700">⚖️ Захищена категорія</h2>
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
+                    <p class="text-sm text-red-800"><strong>Увага:</strong> Банк ПРИПИНЯЄ проводити роботу на стягнення або інформування про заборгованість для цих категорій.</p>
+                </div>
+                <p class="text-sm mt-2">Категорії: військовослужбовці, особи з інвалідністю внаслідок служби, полонені, зниклі безвісти та члени сімей загиблих.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Проста логіка перемикання екранів (кроків)
+        function showStep(stepId) {
+            // Ховаємо всі кроки
+            document.getElementById('step-main').classList.add('hidden');
+            document.getElementById('step-military').classList.add('hidden');
+            document.getElementById('step-third-party').classList.add('hidden');
+            document.getElementById('step-law').classList.add('hidden');
+            
+            // Показуємо потрібний
+            document.getElementById(stepId).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
