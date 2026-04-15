@@ -3,108 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Помічник Оператора | Кредитний ліміт</title>
+    <title>Knowledge Base | Кредитний ліміт</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .hidden { display: none; }
-    </style>
 </head>
-<body class="bg-gray-100 text-gray-800 font-sans p-6">
+<body class="bg-slate-50 text-slate-800 font-sans h-screen flex overflow-hidden">
 
-    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
-        <div class="bg-blue-600 p-4 text-white">
-            <h1 class="text-2xl font-bold">🛡 Помічник: Робота з військовослужбовцями</h1>
-            <p class="text-sm opacity-80">Заява на зупинення нарахування відсотків та штрафів</p>
+    <!-- Ліва панель: Меню та пошук -->
+    <aside class="w-1/3 bg-white border-r border-slate-200 flex flex-col h-full z-10 shadow-sm">
+        <div class="p-4 border-b border-slate-200 bg-blue-600 text-white">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <span>🛡</span> База знань
+            </h1>
+            <p class="text-xs opacity-80 mt-1">Довідки та документи військових</p>
+            
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Пошук по ситуації..." 
+                class="mt-4 w-full px-3 py-2 text-sm text-slate-800 rounded-md border-none focus:ring-2 focus:ring-blue-300"
+                oninput="filterMenu()"
+            >
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-2" id="menuContainer">
+            <!-- Меню генерується через JS -->
+        </div>
+    </aside>
+
+    <!-- Права панель: Контент -->
+    <main class="w-2/3 flex flex-col h-full bg-slate-50">
+        <div id="contentArea" class="flex-1 overflow-y-auto p-8 hidden">
+            <!-- Заголовок і теги -->
+            <div class="mb-6">
+                <div class="flex items-center gap-3 mb-2">
+                    <span id="c-icon" class="text-3xl"></span>
+                    <h2 id="c-title" class="text-2xl font-bold text-slate-800"></h2>
+                </div>
+                <div id="c-tags" class="flex gap-2 mt-2"></div>
+            </div>
+
+            <!-- Документи та вимоги -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+                <h3 class="text-lg font-semibold mb-4 text-blue-700 border-b pb-2">📄 Які документи потрібні та що перевіряти:</h3>
+                <div id="c-docs" class="space-y-4"></div>
+            </div>
+
+            <!-- Скрипт оператора -->
+            <div class="bg-amber-50 rounded-xl border border-amber-200 p-6 mb-6">
+                <h3 class="text-sm font-bold text-amber-800 mb-2 uppercase tracking-wide">🗣 Скрипт розмови:</h3>
+                <p id="c-script" class="text-amber-900 italic"></p>
+            </div>
+
+            <!-- Дії в системі -->
+            <div class="bg-green-50 rounded-xl border border-green-200 p-6">
+                <h3 class="text-sm font-bold text-green-800 mb-3 uppercase tracking-wide">⚙️ Дії в системі:</h3>
+                <ul id="c-actions" class="list-disc ml-5 text-green-900 space-y-1"></ul>
+            </div>
         </div>
 
-        <div class="p-6">
-            <!-- Головне меню -->
-            <div id="step-main">
-                <h2 class="text-xl font-semibold mb-4">Оберіть сценарій звернення:</h2>
-                <div class="grid gap-4">
-                    <button onclick="showStep('step-military')" class="text-left p-4 border rounded-lg hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 transition">
-                        <span class="text-lg font-medium">🧑‍🦆 Клієнт повідомляє, що захищає країну</span>
-                        <p class="text-sm text-gray-500 mt-1">Зупинка нарахування відсотків за користування кредитними коштами</p>
-                    </button>
-                    <button onclick="showStep('step-third-party')" class="text-left p-4 border rounded-lg hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 transition">
-                        <span class="text-lg font-medium">👥 Звернення від 3-ї особи</span>
-                        <p class="text-sm text-gray-500 mt-1">Клієнт зник безвісти або потрапив у полон</p>
-                    </button>
-                    <button onclick="showStep('step-law')" class="text-left p-4 border rounded-lg hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 transition">
-                        <span class="text-lg font-medium">⚖️ Захищена категорія (Закон № 2459-IX)</span>
-                        <p class="text-sm text-gray-500 mt-1">Припинення роботи на стягнення/інформування</p>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Сценарій 1: Військовослужбовець -->
-            <div id="step-military" class="hidden">
-                <button onclick="showStep('step-main')" class="text-blue-500 text-sm font-semibold mb-4 flex items-center">
-                    ← Повернутися на головну
-                </button>
-                <h2 class="text-xl font-semibold mb-4 text-blue-700">🧑‍🦆 Клієнт - військовослужбовець</h2>
-                
-                <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-4">
-                    <h3 class="font-bold text-green-800">Що відбувається з кредитом:</h3>
-                    <ul class="list-disc ml-5 mt-2 text-green-700 text-sm">
-                        <li>Зупиняється нарахування відсотків за користування кредитними коштами.</li>
-                        <li>НЕ нараховуються подвійні відсотки у разі прострочення та штрафи з моменту початку служби.</li>
-                    </ul>
-                </div>
-
-                <h3 class="font-semibold mb-2">Дії оператора:</h3>
-                <ol class="list-decimal ml-5 space-y-2 text-sm">
-                    <li>Попросіть клієнта надати підтверджуючі документи (статус військового).</li>
-                    <li>Перевірте дату початку служби (відсотки будуть перераховані з першого дня).</li>
-                    <li>Створіть заявку в системі для встановлення статусу "Військового".</li>
-                </ol>
-            </div>
-
-            <!-- Сценарій 2: Третя особа -->
-            <div id="step-third-party" class="hidden">
-                <button onclick="showStep('step-main')" class="text-blue-500 text-sm font-semibold mb-4 flex items-center">
-                    ← Повернутися на головну
-                </button>
-                <h2 class="text-xl font-semibold mb-4 text-blue-700">👥 Звернення від 3-ї особи</h2>
-                
-                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-4">
-                    <p class="text-sm text-yellow-800"><strong>Виключення:</strong> Приймаємо звернення, якщо клієнт зник безвісти або потрапив у полон.</p>
-                </div>
-
-                <h3 class="font-semibold mb-2">Що необхідно запитати:</h3>
-                <ol class="list-decimal ml-5 space-y-2 text-sm">
-                    <li>Документ, що підтверджує наявність статусу військового.</li>
-                    <li>Документ, що підтверджує дату зникнення / взяття у полон.</li>
-                </ol>
-            </div>
-
-            <!-- Сценарій 3: Закон 2459-IX -->
-            <div id="step-law" class="hidden">
-                <button onclick="showStep('step-main')" class="text-blue-500 text-sm font-semibold mb-4 flex items-center">
-                    ← Повернутися на головну
-                </button>
-                <h2 class="text-xl font-semibold mb-4 text-blue-700">⚖️ Захищена категорія</h2>
-                <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
-                    <p class="text-sm text-red-800"><strong>Увага:</strong> Банк ПРИПИНЯЄ проводити роботу на стягнення або інформування про заборгованість для цих категорій.</p>
-                </div>
-                <p class="text-sm mt-2">Категорії: військовослужбовці, особи з інвалідністю внаслідок служби, полонені, зниклі безвісти та члени сімей загиблих.</p>
-            </div>
-
+        <!-- Заглушка, коли нічого не вибрано -->
+        <div id="emptyState" class="flex-1 flex flex-col items-center justify-center text-slate-400">
+            <svg class="w-16 h-16 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <p class="text-lg">Оберіть ситуацію зліва для перегляду інструкції</p>
         </div>
-    </div>
+    </main>
 
     <script>
-        // Проста логіка перемикання екранів (кроків)
-        function showStep(stepId) {
-            // Ховаємо всі кроки
-            document.getElementById('step-main').classList.add('hidden');
-            document.getElementById('step-military').classList.add('hidden');
-            document.getElementById('step-third-party').classList.add('hidden');
-            document.getElementById('step-law').classList.add('hidden');
+        // ==========================================
+        // БАЗА ДАНИХ (Змінюйте та додавайте сюди)
+        // ==========================================
+        const database = [
+            {
+                id: 'zsu_active',
+                icon: '🪖',
+                title: 'Чинний військовий (ЗСУ, НГУ, ТрО)',
+                tags: ['Особисте звернення', 'Зупинка відсотків'],
+                docs: [
+                    {
+                        name: 'Військовий квиток',
+                        requirements: [
+                            'ПІБ клієнта збігається з карткою в банку',
+                            'Є відмітка про призов/мобілізацію',
+                            'Чітко видно дату початку служби (від неї перерахунок)',
+                            'Наявна мокра печатка та підпис уповноваженої особи'
+                        ]
+                    },
+                    {
+                        name: 'АБО Довідка за формою №5 (з військової частини)',
+                        requirements: [
+                            'Номер військової частини',
+                            'Зазначено, що особа дійсно проходить службу',
+                            'Вказана дата початку служби',
+                            'Підпис командира та печатка ВЧ'
+                        ]
+                    }
+                ],
+                script: 'Дякую, що захищаєте нашу країну! 🇺🇦 Для того, щоб ми зупинили нарахування відсотків та штрафів, будь ласка, надішліть фото вашого військового квитка або довідки з частини. Відсотки будуть перераховані з першого дня вашої служби.',
+                actions: [
+                    'Перевірити якість фото та наявність усіх обов\'язкових полів.',
+                    'Створити заявку на встановлення статусу "Військовий".',
+                    'Передати заявку в бек-офіс по гілці "Військові/Пільги".'
+                ]
+            },
+            {
+                id: 'pow_missing',
+                icon: '🕊️',
+                title: 'Полон або Зниклий безвісти',
+                tags: ['Звернення 3-ї особи', 'Захищена категорія'],
+                docs: [
+                    {
+                        name: 'Документ про статус зниклого/полоненого',
+                        requirements: [
+                            'Виданий офіційним органом (Поліція, СБУ, Міноборони, Червоний Хрест)',
+                            'Вказано ПІБ нашого клієнта',
+                            'Чітко зафіксована дата зникнення або взяття в полон',
+                            'Є печатка установи'
+                        ]
+                    },
+                    {
+                        name: 'Документ про статус військового (якщо є)',
+                        requirements: [
+                            'Підтвердження, що особа була військовослужбовцем до моменту події (квиток, довідка тощо)'
+                        ]
+                    }
+                ],
+                script: 'Прийміть наші слова підтримки. Ми розуміємо ситуацію і готові допомогти. Оскільки клієнт не може звернутися самостійно, ми можемо прийняти від вас документи, що підтверджують факт зникнення або перебування в полоні.',
+                actions: [
+                    'Ідентифікувати 3-тю особу (дізнатися ПІБ та ким доводиться клієнту).',
+                    'Завантажити надані документи.',
+                    'Поставити відмітку "Захищена категорія" для припинення дзвінків на стягнення.'
+                ]
+            },
+            {
+                id: 'disabled_vet',
+                icon: '🏥',
+                title: 'Особа з інвалідністю внаслідок служби',
+                tags: ['Звільнені зі служби', 'Закон 2459-IX'],
+                docs: [
+                    {
+                        name: 'Посвідчення особи з інвалідністю внаслідок війни',
+                        requirements: [
+                            'ПІБ клієнта',
+                            'Група інвалідності',
+                            'Термін дії посвідчення (якщо є)',
+                            'Печатка органу соціального захисту'
+                        ]
+                    },
+                    {
+                        name: 'Довідка МСЕК',
+                        requirements: [
+                            'Зазначено причину інвалідності: "захворювання/поранення, пов\'язане з проходженням військової служби"'
+                        ]
+                    }
+                ],
+                script: 'Дякуємо вам за службу! Ми обов\'язково врегулюємо питання з вашим кредитом згідно з чинним законодавством. Надайте, будь ласка, фото посвідчення та довідки МСЕК.',
+                actions: [
+                    'Перевірити, щоб у МСЕК була чітка прив\'язка до військової служби.',
+                    'Припинити роботу на стягнення/інформування (Закон № 2459-IX).'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // ЛОГІКА ДОДАТКУ (Інтерфейс)
+        // ==========================================
+        
+        // Рендер меню зліва
+        function renderMenu(items) {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = '';
             
-            // Показуємо потрібний
-            document.getElementById(stepId).classList.remove('hidden');
+            items.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3 mb-2 rounded-lg hover:bg-blue-50 focus:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-400 transition border border-transparent hover:border-blue-200';
+                btn.onclick = () => showContent(item.id);
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">${item.icon}</span>
+                        <div>
+                            <div class="font-medium text-slate-800 text-sm">${item.title}</div>
+                            <div class="text-xs text-slate-500 mt-1">${item.tags[0]}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
         }
+
+        // Показ контенту вибраного пункту
+        function showContent(id) {
+            const data = database.find(i => i.id === id);
+            if (!data) return;
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('contentArea').classList.remove('hidden');
+
+            // Заголовок
+            document.getElementById('c-icon').innerText = data.icon;
+            document.getElementById('c-title').innerText = data.title;
+
+            // Теги
+            document.getElementById('c-tags').innerHTML = data.tags.map(t => 
+                `<span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded">${t}</span>`
+            ).join('');
+
+            // Документи (з чеклістами)
+            document.getElementById('c-docs').innerHTML = data.docs.map(doc => `
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2">${doc.name}</h4>
+                    <p class="text-xs text-slate-500 mb-2 font-semibold">Що обов'язково перевірити:</p>
+                    <ul class="space-y-1">
+                        ${doc.requirements.map(req => `
+                            <li class="flex items-start gap-2 text-sm text-slate-700">
+                                <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>${req}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            // Скрипт
+            document.getElementById('c-script').innerText = `"${data.script}"`;
+
+            // Дії оператора
+            document.getElementById('c-actions').innerHTML = data.actions.map(act => 
+                `<li>${act}</li>`
+            ).join('');
+        }
+
+        // Пошук
+        function filterMenu() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = database.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.tags.some(tag => tag.toLowerCase().includes(query))
+            );
+            renderMenu(filtered);
+        }
+
+        // Ініціалізація
+        renderMenu(database);
     </script>
 </body>
 </html>
